@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Simulador AstroWars</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 5px; text-align: center; }
+        th { background: #f0f0f0; }
+        .form-group { margin-bottom: 10px; }
+        label { display: inline-block; width: 200px; }
+        input[type="number"] { width: 80px; }
+    </style>
+</head>
+<body>
+    <h1>Simulador de Crecimiento AstroWars</h1>
+
+    <form id="stateForm">
+        <div class="form-group">
+            <label>HydroFarm Level:</label>
+            <input type="number" id="hydroFarmLevel" value="5" min="0" max="30">
+        </div>
+        <div class="form-group">
+            <label>Robotic Factory Level:</label>
+            <input type="number" id="roboticFactoryLevel" value="3" min="0" max="30">
+        </div>
+        <div class="form-group">
+            <label>Población inicial:</label>
+            <input type="number" id="population" value="1" min="0" max="25">
+        </div>
+        <div class="form-group">
+            <label>Progreso GP Población:</label>
+            <input type="number" id="populationGP" value="0" step="0.01" min="0">
+        </div>
+        <div class="form-group">
+            <label>PP inicial:</label>
+            <input type="number" id="pp" value="500" min="0">
+        </div>
+        <div class="form-group">
+            <label>Race Bonus Población (%):</label>
+            <input type="number" id="raceBonus" value="-18" step="0.01">
+        </div>
+        <div class="form-group">
+            <label>Race Production Bonus (%):</label>
+            <input type="number" id="raceProdBonus" value="0" step="0.01">
+        </div>
+        <div class="form-group">
+            <label>Priorizar HydroFarm:</label>
+            <input type="checkbox" id="prioritizeFarm" checked>
+        </div>
+        <div class="form-group">
+            <label>Modo óptimo (usar todos los PP):</label>
+            <input type="checkbox" id="optimal" checked>
+        </div>
+        <div class="form-group">
+            <label>Tiempo de simulación (horas):</label>
+            <input type="number" id="hours" value="24" min="1" step="1">
+        </div>        
+        <button type="submit">Ejecutar Simulación</button>
+    </form>
+
+    <table id="resultsTable">
+        <thead>
+            <tr>
+                <th>Hora</th>
+                <th>Population</th>
+                <th>Population GP</th>
+                <th>Hydroponic Farm Lvl</th>
+                <th>Robotic Factory Lvl</th>
+                <th>PP</th>
+                <th>GP Hour</th>
+                <th>PP Hour</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <script type="text/javascript" src="js/consts.js"></script>
+    <script type="text/javascript" src="js/script.js"></script>
+    <!-- <script type="module" src="js/script.js"></script> -->
+
+</body>
+</html>
